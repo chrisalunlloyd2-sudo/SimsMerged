@@ -10,10 +10,12 @@ import os
 class ChronoLayer:
     """Manages system ticks, turns, and epochs for voting governance."""
     def __init__(self):
+        """Init (function)."""
         self.start_time = time.time()
         self.epoch_length = 60 # Epoch duration in seconds
         
     def get_chronos_state(self):
+        """Get chronos state (function)."""
         elapsed = time.time() - self.start_time
         epoch = int(elapsed / self.epoch_length)
         turn = int((elapsed % self.epoch_length) / 10)
