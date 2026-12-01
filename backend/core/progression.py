@@ -6,7 +6,9 @@ import os
 import re
 
 class ProgressionEngine:
+    """ProgressionEngine (class)."""
     def __init__(self):
+        """Init (function)."""
         self.global_level = 1
         self.total_xp = 0
         self.xp_to_next_level = 500
@@ -30,6 +32,7 @@ class ProgressionEngine:
         self.current_task_idx = 0
 
     def load_roadmap(self):
+        """Load roadmap (function)."""
         tasks = []
         roadmap_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "docs", "MASTER_ROADMAP.md"))
         if os.path.exists(roadmap_path):
@@ -135,9 +138,14 @@ class ProgressionEngine:
 
     def get_agent_title(self, level):
         # Kept for backward compatibility
+        """Get agent title.
+
+        Args: level.
+        """
         return self.evaluate_promotion("", level)
 
     def unlock_next_feature(self):
+        """Unlock next feature (function)."""
         if self.current_task_idx < len(self.roadmap_tasks):
             feature = self.roadmap_tasks[self.current_task_idx]
             self.unlocked_features.append(feature)
@@ -147,6 +155,10 @@ class ProgressionEngine:
             self.apply_feature_logic(feature)
 
     def apply_feature_logic(self, feature_desc):
+        """Apply feature logic.
+
+        Args: feature_desc.
+        """
         f_lower = feature_desc.lower()
         if "packet" in f_lower or "bus" in f_lower:
             self.system_buffs["packet_speed"] += 0.002
@@ -158,6 +170,7 @@ class ProgressionEngine:
             self.system_buffs["render_efficiency"] += 0.02
 
     def get_state(self):
+        """Get state (function)."""
         return {
             "level": self.global_level,
             "total_xp": self.total_xp,
